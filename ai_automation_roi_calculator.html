@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automation ROI Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .step-section {
+            margin-bottom: 40px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid #3498db;
+        }
+
+        .step-title {
+            color: #2c3e50;
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number {
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .workflow-container {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .workflow-row {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e9ecef;
+        }
+
+        .workflow-inputs {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-size: 0.9em;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .input-group input, .input-group select {
+            padding: 10px 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 0.95em;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .cost-display {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .add-workflow-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .add-workflow-btn:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #c0392b;
+        }
+
+        .summary-section {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .summary-card h4 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-card .value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .roi-section {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .roi-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .roi-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .roi-input-group label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .roi-input-group input {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .roi-result {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .roi-result h4 {
+            font-size: 1em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .roi-result .value {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .recommendations {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .recommendations h4 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .recommendations ul {
+            color: #856404;
+            padding-left: 20px;
+        }
+
+        .recommendations li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .workflow-inputs {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .roi-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Automation ROI Calculator</h1>
+            <p>Follow the proven 3-step framework to identify your best automation opportunities and calculate potential ROI</p>
+        </div>
+
+        <div class="content">
+            <!-- Step 1: Map Your Money Leaks -->
+            <div class="step-section">
+                <div class="step-title">
+                    <div class="step-number">1</div>
+                    Map Your Money Leaks
+                </div>
+                <p style="margin-bottom: 20px; color: #666;">Document every workflow that requires 3+ human touches. Calculate: Annual Hours × Average Salary ÷ 2080</p>
+                
+                <div id="workflows-container" class="workflow-container">
+                    <div class="workflow-row">
+                        <div class="workflow-inputs">
+                            <div class="input-group">
+                                <label>Workflow Name</label>
+                                <input type="text" class="workflow-name" placeholder="e.g., Invoice Processing" value="Invoice Processing">
+                            </div>
+                            <div class="input-group">
+                                <label>Annual Hours</label>
+                                <input type="number" class="annual-hours" placeholder="2080" value="2080">
+                            </div>
+                            <div class="input-group">
+                                <label>Average Salary ($)</label>
+                                <input type="number" class="avg-salary" placeholder="75000" value="75000">
+                            </div>
+                            <div class="input-group">
+                                <label>Annual Cost</label>
+                                <div class="cost-display">$75,000</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="add-workflow-btn" onclick="addWorkflow()">
+                    <span>+</span> Add Another Workflow
+                </button>
+            </div>
+
+            <!-- Step 2: Measure Your Exceptions -->
+            <div class="step-section">
+                <div class="step-title">
+                    <div class="step-number">2</div>
+                    Measure Your Exceptions
+                </div>
+                <p style="margin-bottom: 20px; color: #666;">Track how often each workflow breaks or requires human intervention. Processes with &lt;15% exceptions deliver 4x higher ROI.</p>
+                
+                <div id="exceptions-container" class="workflow-container">
+                    <!-- Exception tracking will be added dynamically -->
+                </div>
+            </div>
+
+            <!-- Step 3: Sequence by Stability -->
+            <div class="step-section">
+                <div class="step-title">
+                    <div class="step-number">3</div>
+                    Sequence by Stability
+                </div>
+                <p style="margin-bottom: 20px; color: #666;">Rank by how long the process has remained unchanged. Start with the most stable processes first.</p>
+                
+                <div id="stability-container" class="workflow-container">
+                    <!-- Stability ranking will be added dynamically -->
+                </div>
+            </div>
+
+            <!-- Summary Section -->
+            <div class="summary-section">
+                <h3>Current State Analysis</h3>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>Total Annual Cost</h4>
+                        <div class="value" id="total-cost">$0</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>High Priority Processes</h4>
+                        <div class="value" id="high-priority">0</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Ready for Automation</h4>
+                        <div class="value" id="ready-automation">0</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Potential Savings</h4>
+                        <div class="value" id="potential-savings">$0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROI Calculator -->
+            <div class="roi-section">
+                <h3>AI Automation ROI Calculator</h3>
+                <div class="roi-inputs">
+                    <div class="roi-input-group">
+                        <label>Implementation Cost ($)</label>
+                        <input type="number" id="implementation-cost" value="50000" onchange="calculateROI()">
+                    </div>
+                    <div class="roi-input-group">
+                        <label>Monthly Maintenance ($)</label>
+                        <input type="number" id="monthly-maintenance" value="2000" onchange="calculateROI()">
+                    </div>
+                    <div class="roi-input-group">
+                        <label>Automation Efficiency (%)</label>
+                        <input type="number" id="automation-efficiency" value="80" min="0" max="100" onchange="calculateROI()">
+                    </div>
+                    <div class="roi-input-group">
+                        <label>Time Period (Years)</label>
+                        <input type="number" id="time-period" value="3" min="1" onchange="calculateROI()">
+                    </div>
+                </div>
+                
+                <div class="roi-result">
+                    <h4>Projected ROI</h4>
+                    <div class="value" id="roi-percentage">0%</div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px; text-align: center;">
+                        <h5 style="opacity: 0.8; margin-bottom: 5px;">Total Investment</h5>
+                        <div id="total-investment" style="font-size: 1.2em; font-weight: bold;">$0</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px; text-align: center;">
+                        <h5 style="opacity: 0.8; margin-bottom: 5px;">Total Savings</h5>
+                        <div id="total-roi-savings" style="font-size: 1.2em; font-weight: bold;">$0</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px; text-align: center;">
+                        <h5 style="opacity: 0.8; margin-bottom: 5px;">Net Profit</h5>
+                        <div id="net-profit" style="font-size: 1.2em; font-weight: bold;">$0</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 6px; text-align: center;">
+                        <h5 style="opacity: 0.8; margin-bottom: 5px;">Payback Period</h5>
+                        <div id="payback-period" style="font-size: 1.2em; font-weight: bold;">0 months</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations">
+                <h4>🎯 Automation Recommendations</h4>
+                <ul id="recommendations-list">
+                    <li>Add your workflows above to get personalized recommendations</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let workflowCount = 1;
+
+        function addWorkflow() {
+            workflowCount++;
+            const container = document.getElementById('workflows-container');
+            const newWorkflow = document.createElement('div');
+            newWorkflow.className = 'workflow-row';
+            newWorkflow.innerHTML = `
+                <div class="workflow-inputs">
+                    <div class="input-group">
+                        <label>Workflow Name</label>
+                        <input type="text" class="workflow-name" placeholder="e.g., Data Entry">
+                    </div>
+                    <div class="input-group">
+                        <label>Annual Hours</label>
+                        <input type="number" class="annual-hours" placeholder="1040" onchange="updateCosts()">
+                    </div>
+                    <div class="input-group">
+                        <label>Average Salary ($)</label>
+                        <input type="number" class="avg-salary" placeholder="60000" onchange="updateCosts()">
+                    </div>
+                    <div class="input-group">
+                        <label>Annual Cost</label>
+                        <div class="cost-display">$0</div>
+                    </div>
+                </div>
+                <button class="remove-btn" onclick="removeWorkflow(this)" style="margin-top: 10px;">Remove</button>
+            `;
+            container.appendChild(newWorkflow);
+            updateExceptionsAndStability();
+        }
+
+        function removeWorkflow(button) {
+            button.parentElement.remove();
+            updateCosts();
+            updateExceptionsAndStability();
+        }
+
+        function updateCosts() {
+            const workflows = document.querySelectorAll('.workflow-row');
+            let totalCost = 0;
+
+            workflows.forEach(workflow => {
+                const annualHours = parseFloat(workflow.querySelector('.annual-hours').value) || 0;
+                const avgSalary = parseFloat(workflow.querySelector('.avg-salary').value) || 0;
+                const cost = (annualHours * avgSalary) / 2080;
+                
+                workflow.querySelector('.cost-display').textContent = '$' + Math.round(cost).toLocaleString();
+                totalCost += cost;
+            });
+
+            document.getElementById('total-cost').textContent = '$' + Math.round(totalCost).toLocaleString();
+            updateSummary();
+            calculateROI();
+        }
+
+        function updateExceptionsAndStability() {
+            const workflows = document.querySelectorAll('.workflow-row');
+            const exceptionsContainer = document.getElementById('exceptions-container');
+            const stabilityContainer = document.getElementById('stability-container');
+            
+            exceptionsContainer.innerHTML = '';
+            stabilityContainer.innerHTML = '';
+
+            workflows.forEach((workflow, index) => {
+                const workflowName = workflow.querySelector('.workflow-name').value || `Workflow ${index + 1}`;
+                
+                // Exceptions tracking
+                const exceptionRow = document.createElement('div');
+                exceptionRow.className = 'workflow-row';
+                exceptionRow.innerHTML = `
+                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; align-items: end;">
+                        <div class="input-group">
+                            <label>Workflow</label>
+                            <input type="text" value="${workflowName}" readonly style="background: #f8f9fa;">
+                        </div>
+                        <div class="input-group">
+                            <label>Exception Rate (%)</label>
+                            <input type="number" class="exception-rate" placeholder="20" min="0" max="100" onchange="updateSummary()">
+                        </div>
+                        <div class="input-group">
+                            <label>ROI Multiplier</label>
+                            <div style="padding: 10px; background: #e9ecef; border-radius: 6px; text-align: center; font-weight: 600;" class="roi-multiplier">1x</div>
+                        </div>
+                    </div>
+                `;
+                exceptionsContainer.appendChild(exceptionRow);
+
+                // Stability ranking
+                const stabilityRow = document.createElement('div');
+                stabilityRow.className = 'workflow-row';
+                stabilityRow.innerHTML = `
+                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 15px; align-items: end;">
+                        <div class="input-group">
+                            <label>Workflow</label>
+                            <input type="text" value="${workflowName}" readonly style="background: #f8f9fa;">
+                        </div>
+                        <div class="input-group">
+                            <label>Years Unchanged</label>
+                            <input type="number" class="years-stable" placeholder="2" min="0" onchange="updateSummary()">
+                        </div>
+                        <div class="input-group">
+                            <label>Stability Score</label>
+                            <select class="stability-score" onchange="updateSummary()">
+                                <option value="1">Low</option>
+                                <option value="2">Medium</option>
+                                <option value="3" selected>High</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Priority</label>
+                            <div style="padding: 10px; background: #27ae60; color: white; border-radius: 6px; text-align: center; font-weight: 600;" class="priority-level">Medium</div>
+                        </div>
+                    </div>
+                `;
+                stabilityContainer.appendChild(stabilityRow);
+            });
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const exceptionRows = document.querySelectorAll('#exceptions-container .workflow-row');
+            const stabilityRows = document.querySelectorAll('#stability-container .workflow-row');
+            
+            let highPriority = 0;
+            let readyForAutomation = 0;
+            let potentialSavings = 0;
+
+            // Update exception multipliers
+            exceptionRows.forEach(row => {
+                const exceptionRate = parseFloat(row.querySelector('.exception-rate').value) || 20;
+                const multiplier = exceptionRate < 15 ? 4 : exceptionRate < 25 ? 2 : 1;
+                row.querySelector('.roi-multiplier').textContent = multiplier + 'x';
+                
+                if (exceptionRate < 15) {
+                    readyForAutomation++;
+                }
+            });
+
+            // Update stability priorities
+            const workflows = document.querySelectorAll('.workflow-row');
+            stabilityRows.forEach((row, index) => {
+                const yearsStable = parseFloat(row.querySelector('.years-stable').value) || 0;
+                const stabilityScore = parseFloat(row.querySelector('.stability-score').value) || 2;
+                const priorityDiv = row.querySelector('.priority-level');
+                
+                let priority = 'Low';
+                let bgColor = '#e74c3c';
+                
+                if (yearsStable >= 2 && stabilityScore >= 2) {
+                    priority = 'High';
+                    bgColor = '#27ae60';
+                    highPriority++;
+                    
+                    // Calculate potential savings for high priority items
+                    if (index < workflows.length) {
+                        const workflowRow = workflows[index];
+                        const annualHours = parseFloat(workflowRow.querySelector('.annual-hours').value) || 0;
+                        const avgSalary = parseFloat(workflowRow.querySelector('.avg-salary').value) || 0;
+                        const cost = (annualHours * avgSalary) / 2080;
+                        potentialSavings += cost * 0.7; // Assume 70% savings potential
+                    }
+                } else if (yearsStable >= 1 || stabilityScore >= 2) {
+                    priority = 'Medium';
+                    bgColor = '#f39c12';
+                }
+                
+                priorityDiv.textContent = priority;
+                priorityDiv.style.background = bgColor;
+            });
+
+            document.getElementById('high-priority').textContent = highPriority;
+            document.getElementById('ready-automation').textContent = readyForAutomation;
+            document.getElementById('potential-savings').textContent = '$' + Math.round(potentialSavings).toLocaleString();
+
+            updateRecommendations();
+        }
+
+        function updateRecommendations() {
+            const recommendationsList = document.getElementById('recommendations-list');
+            const totalCost = parseInt(document.getElementById('total-cost').textContent.replace(/[$,]/g, '')) || 0;
+            const highPriority = parseInt(document.getElementById('high-priority').textContent) || 0;
+            const readyForAutomation = parseInt(document.getElementById('ready-automation').textContent) || 0;
+            
+            let recommendations = [];
+
+            if (totalCost > 100000) {
+                recommendations.push('🔥 High Impact: Your annual workflow costs exceed $100K - significant automation opportunity!');
+            }
+            
+            if (highPriority > 0) {
+                recommendations.push(`⭐ Start Here: You have ${highPriority} high-priority processes that are stable and ready for automation.`);
+            }
+            
+            if (readyForAutomation > 0) {
+                recommendations.push(`🎯 Quick Wins: ${readyForAutomation} processes have low exception rates (&lt;15%) and will deliver 4x higher ROI.`);
+            } else {
+                recommendations.push('⚠️ Focus on Process Improvement: Work on reducing exception rates below 15% before automating.');
+            }
+            
+            if (totalCost < 50000 && highPriority === 0) {
+                recommendations.push('💡 Consider Manual Optimization: Your automation opportunity may be limited. Focus on process improvements first.');
+            }
+            
+            recommendations.push('📊 Best Practice: Start with your most stable, highest-cost processes with the lowest exception rates.');
+            recommendations.push('🔄 Implementation: Plan for 3-6 month implementation cycles and measure results before scaling.');
+
+            recommendationsList.innerHTML = recommendations.map(rec => `<li>${rec}</li>`).join('');
+        }
+
+        function calculateROI() {
+            const implementationCost = parseFloat(document.getElementById('implementation-cost').value) || 0;
+            const monthlyMaintenance = parseFloat(document.getElementById('monthly-maintenance').value) || 0;
+            const automationEfficiency = parseFloat(document.getElementById('automation-efficiency').value) || 80;
+            const timePeriod = parseFloat(document.getElementById('time-period').value) || 3;
+            const potentialSavings = parseInt(document.getElementById('potential-savings').textContent.replace(/[$,]/g, '')) || 0;
+
+            const totalMaintenance = monthlyMaintenance * 12 * timePeriod;
+            const totalInvestment = implementationCost + totalMaintenance;
+            const annualSavings = potentialSavings * (automationEfficiency / 100);
+            const totalSavings = annualSavings * timePeriod;
+            const netProfit = totalSavings - totalInvestment;
+            const roiPercentage = totalInvestment > 0 ? ((netProfit / totalInvestment) * 100) : 0;
+            const paybackMonths = annualSavings > 0 ? (implementationCost / (annualSavings / 12)) : 0;
+
+            document.getElementById('roi-percentage').textContent = Math.round(roiPercentage) + '%';
+            document.getElementById('total-investment').textContent = '$' + Math.round(totalInvestment).toLocaleString();
+            document.getElementById('total-roi-savings').textContent = '$' + Math.round(totalSavings).toLocaleString();
+            document.getElementById('net-profit').textContent = '$' + Math.round(netProfit).toLocaleString();
+            document.getElementById('payback-period').textContent = Math.round(paybackMonths) + ' months';
+
+            // Update ROI percentage color
+            const roiElement = document.getElementById('roi-percentage');
+            if (roiPercentage > 200) {
+                roiElement.style.color = '#27ae60';
+            } else if (roiPercentage > 0) {
+                roiElement.style.color = '#f39c12';
+            } else {
+                roiElement.style.color = '#e74c3c';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listeners to existing inputs
+            document.querySelector('.annual-hours').addEventListener('change', updateCosts);
+            document.querySelector('.avg-salary').addEventListener('change', updateCosts);
+            
+            updateCosts();
+            updateExceptionsAndStability();
+        });
+    </script>
+</body>
+</html>
